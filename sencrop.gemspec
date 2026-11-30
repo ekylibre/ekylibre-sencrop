@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.email = ['dev@ekylibre.com']
 
   spec.summary = 'Sencrop plugin for Ekylibre'
-  spec.required_ruby_version = '>= 2.6.0'
+  spec.required_ruby_version = '>= 3.2'
   spec.homepage = 'https://www.ekylibre.com'
   spec.license = 'MIT'
 
@@ -21,8 +21,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'vcr', '~> 6.0'
   spec.add_dependency 'webmock', '~> 3.11'
 
-  spec.add_development_dependency 'bundler', '~> 2.2.15'
-  spec.add_development_dependency 'minitest', '~> 5.8.0'
+  spec.add_development_dependency 'minitest'
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rubocop', '1.11.0'
 end

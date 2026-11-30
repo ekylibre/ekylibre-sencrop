@@ -1,4 +1,3 @@
-require 'rest-client'
 require 'base64'
 
 module Sencrop

@@ -36,7 +36,7 @@ class SencropFetchUpdateCreateJob < ActiveJob::Base
           lon = contents[:longitude]
           next unless lat && lon
 
-          geolocation = ::Charta.new_point(lat, lon).to_ewkt
+          geolocation = ::Geo.new_point(lat, lon).to_ewkt
 
           sensor = Sensor.find_or_create_by(
             vendor_euid:    :sencrop,

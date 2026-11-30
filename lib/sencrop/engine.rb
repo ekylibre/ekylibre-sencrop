@@ -1,15 +1,12 @@
 module Sencrop
   class Engine < ::Rails::Engine
-
-    initializer 'sencrop.assets.precompile' do |app|
-      app.config.assets.precompile += %w[*.svg *.png]
-    end
-
-    initializer :i18n do |app|
+    initializer :sencrop_i18n do |app|
       app.config.i18n.load_path += Dir[Sencrop::Engine.root.join('config', 'locales', '**', '*.yml')]
     end
 
-    initializer :ekylibre_sencrop_integration do
+    # Integration hooks: after initialization, the integration and jobs being
+    # autoloaded (Zeitwerk) constants that initializers must not reference
+    config.after_initialize do
       Sencrop::SencropIntegration.on_check_success do
         SencropFirstRunJob.perform_later
       end
@@ -23,6 +20,5 @@ module Sencrop
         end
       end
     end
-
   end
 end

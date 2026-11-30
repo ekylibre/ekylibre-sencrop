@@ -2,4 +2,4 @@ author 'David Joulin <david@ekylibre.com>'
 
 name 'sencrop'
 version '1.0.0'
-app '>= 4.0.0', '< 5.0.0'
+app '>= 5.0'
